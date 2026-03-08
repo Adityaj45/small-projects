@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK//PUNK</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0f;
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.03) 2px,
+                rgba(0, 255, 255, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+        .container {
+            width: 500px;
+            padding: 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: #00fff5;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00fff5, 0 0 30px #00fff5, 0 0 60px #00fff5;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-3px, 1px); color: #ff00ff; }
+            94% { transform: translate(3px, -1px); color: #00fff5; }
+            96% { transform: translate(-2px, 2px); color: #ffff00; }
+            98% { transform: translate(2px, -2px); color: #00fff5; }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ff00ff;
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 16px;
+            background: transparent;
+            border: 2px solid #00fff5;
+            border-radius: 4px;
+            color: #00fff5;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0,255,245,0.2);
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 20px rgba(0,255,245,0.6);
+            border-color: #ff00ff;
+        }
+
+        input::placeholder { color: rgba(0,255,245,0.4); }
+
+        .add-btn {
+            padding: 14px 20px;
+            background: #ff00ff;
+            border: none;
+            border-radius: 4px;
+            color: #0a0a0f;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 15px rgba(255,0,255,0.5);
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,0,255,0.9);
+        }
+
+        .add-btn:active { transform: scale(0.95); }
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #555;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            border-color: #00fff5;
+            color: #00fff5;
+            box-shadow: 0 0 10px rgba(0,255,245,0.4);
+        }
+
+        .filter-btn:hover {
+            border-color: #ff00ff;
+            color: #ff00ff;
+        }
+
+        .todo-list { list-style: none; }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid #1a1a2e;
+            border-left: 3px solid #00fff5;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: rgba(0,255,245,0.03);
+            transition: all 0.3s;
+            animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px) scale(0.9); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        .todo-item:hover {
+            background: rgba(0,255,245,0.07);
+            border-left-color: #ff00ff;
+            transform: translateX(5px);
+        }
+
+        .todo-item.completed {
+            border-left-color: #333;
+            opacity: 0.5;
+        }
+
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: #444;
+        }
+
+        .todo-text {
+            flex: 1;
+            color: #00fff5;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff00ff;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: 1px solid #ff0055;
+            border-radius: 4px;
+            color: #ff0055;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #ff0055;
+            color: #0a0a0f;
+            box-shadow: 0 0 15px rgba(255,0,85,0.6);
+            transform: scale(1.1);
+        }
+
+        .stats {
+            text-align: center;
+            color: #333;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .stats span { color: #ff00ff; }
+
+        .empty {
+            text-align: center;
+            color: #222;
+            padding: 40px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+        <h1>TASK//PUNK</h1>
+        <p class="subtitle">> MANAGE YOUR MISSIONS <</p>
+
+        <div class="input-area">
+            <input type="text" id="todoInput" placeholder="// add new mission..." />
+            <button class="add-btn" onclick="addTodo()">ADD</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTodos('all', this)">ALL</button>
+            <button class="filter-btn" onclick="filterTodos('active', this)">ACTIVE</button>
+            <button class="filter-btn" onclick="filterTodos('completed', this)">DONE</button>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+
+        <div class="stats" id="stats"></div>
+    </div>
+<script>
+        let todos = [];
+        let currentFilter = 'all';
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            todos.push({ id: Date.now(), text, completed: false });
+            input.value = '';
+            renderTodos();
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            renderTodos();
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id !== id);
+            renderTodos();
+        }
+
+        function filterTodos(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            const filtered = todos.filter(t => {
+                if (currentFilter === 'active') return !t.completed;
+                if (currentFilter === 'completed') return t.completed;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty">// NO MISSIONS FOUND //</div>';
+            } else {
+                list.innerHTML = filtered.map(t => `
+                    <li class="todo-item ${t.completed ? 'completed' : ''}">
+                        <input class="checkbox" type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTodo(${t.id})"/>
+                        <span class="todo-text">${t.text}</span>
+                        <button class="delete-btn" onclick="deleteTodo(${t.id})">DELETE</button>
+                    </li>
+                `).join('');
+            }
+
+            const completed = todos.filter(t => t.completed).length;
+            document.getElementById('stats').innerHTML =
+                `<span>${completed}</span> of <span>${todos.length}</span> MISSIONS COMPLETE`;
+        }
+
+        document.getElementById('todoInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        renderTodos();
+    </script>
+</body>
+</html>
